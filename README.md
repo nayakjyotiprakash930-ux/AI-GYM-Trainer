@@ -10,11 +10,12 @@ AI-Gym-Trainer/
 ├── Main-App/                    # Streamlit application
 │   ├── main.py                  # Streamlit entry point
 │   ├── requirements.txt         # Python dependencies
-│   ├── packages.txt             # Linux packages for Streamlit Community Cloud
+│   ├── packages.txt             # Existing app-level Linux package list
 │   ├── core/, detectors/        # Exercise logic
 │   ├── services/                # App services
 │   ├── ml_models/               # Pose model
 │   └── static/, tutorial-info/  # App assets and tutorial material
+├── packages.txt                 # Linux packages detected by Streamlit Community Cloud
 ├── .gitignore
 └── README.md
 ```
@@ -69,7 +70,7 @@ Open <http://localhost:8000>. Update `STREAMLIT_APP_URL` near the top of `Landin
 6. Deploy, test the app, and copy its public URL.
 7. Set `STREAMLIT_APP_URL` in `LandingPage/script.js` to that URL and push the landing-page update.
 
-`Main-App/requirements.txt` lists Python packages and `Main-App/packages.txt` lists the Linux packages used by the app.
+`Main-App/requirements.txt` lists Python packages. Streamlit Community Cloud reads external Debian packages from the repository-root `packages.txt`; this root file includes the native libraries needed by OpenCV. The existing `Main-App/packages.txt` is retained.
 
 ### Landing page
 
@@ -77,6 +78,6 @@ Deploy `LandingPage/` as a static site using a host that supports choosing a sub
 
 ## GitHub workflow
 
-The repository root is `AI-Gym-Trainer`; commit and push changes from there so both application folders stay in the same repository. Before the first commit or any push, inspect `git status`, check ignored secrets, and review staged files. In particular, review `Main-App/data.db` before publishing because it is an existing local database, not generated source code.
+The repository root is `AI-Gym-Trainer`; commit and push changes from there so both application folders stay in the same repository. Before the first commit or any push, inspect `git status`, check ignored secrets, and review staged files. `Main-App/data.db` is ignored and kept local because it contains local application records.
 
 Do not push credentials, `.env` files, virtual environments, caches, or other private local data. If a credential was ever committed or exposed, revoke/rotate it; removing it from a later commit does not invalidate the credential.
