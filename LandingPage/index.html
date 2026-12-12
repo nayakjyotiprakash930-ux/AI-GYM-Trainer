@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-time AI Gym Coach</title>
+  <meta name="description" content="Computer vision that watches every rep, counts it, and tells you what to fix. Live in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="#hero" class="nav-logo"><span class="logo-bracket">(</span>AI GYM COACH<span class="logo-bracket">)</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#visuals">Gallery</a>
+      <a href="#demo">Demo</a>
+      <a href="#contact">Contact</a>
+      <a href="https://ai-realtime-gym-coach.streamlit.app/" data-app-launch target="_blank" rel="noopener noreferrer" class="nav-cta">Try it live</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <div class="hero-tag"><span class="dot"></span><span class="mono">Live pose tracking</span></div>
+      <h1 class="hero-title">
+        <span class="line-one">Real-time</span>
+        <span class="line-two">AI gym<br />coach</span>
+      </h1>
+      <p class="hero-sub">Your form, analysed and corrected in milliseconds. Computer vision watches every rep and tells you exactly what to fix.</p>
+      <div class="hero-cta-row">
+        <a href="https://ai-realtime-gym-coach.streamlit.app/" data-app-launch target="_blank" rel="noopener noreferrer" class="btn-primary" id="cta-button">
+          <span>Try it live</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#demo-video" class="btn-ghost">Watch the demo</a>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric"><span class="metric-val"><span data-count="100">0</span><span class="unit">ms</span></span><span class="metric-label">Average latency</span></div>
+        <div class="metric"><span class="metric-val"><span data-count="5">0</span><span class="unit">+</span></span><span class="metric-label">Exercises</span></div>
+        <div class="metric"><span class="metric-val"><span data-count="95">0</span><span class="unit">%</span></span><span class="metric-label">Form accuracy</span></div>
+      </div>
+    </div>
+
+    <!-- LIVE HUD -->
+    <div class="hud" id="hud" aria-label="Animated demo of pose tracking on a squat">
+      <div class="hud-bar">
+        <span><span class="dot"></span> <span class="mono">CAM 01 · tracking</span></span>
+        <span class="mono" id="fps">30 FPS</span>
+      </div>
+      <canvas id="pose" aria-hidden="true"></canvas>
+      <div class="hud-panel">
+        <div class="stat"><span class="mono k">Reps</span><span class="v" id="reps">0</span></div>
+        <div class="stat"><span class="mono k">Knee angle</span><span class="v" id="angle">180°</span></div>
+        <div class="stat"><span class="mono k">Depth</span><span class="v" id="depth">0%</span></div>
+        <div class="stat wide"><span class="mono k">Feedback</span><span class="v fb" id="fb">Stand tall</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Squat</span><i></i><span>Deadlift</span><i></i><span>Overhead press</span><i></i><span>Bicep curl</span><i></i><span>Push-up</span><i></i>
+      <span>Squat</span><i></i><span>Deadlift</span><i></i><span>Overhead press</span><i></i><span>Bicep curl</span><i></i><span>Push-up</span><i></i>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-header">
+      <span class="section-tag mono">How it works</span>
+      <h2 class="section-title">From camera<br />to <em>correction</em></h2>
+    </div>
+    <ol class="pipeline">
+      <li class="reveal"><span class="step-n mono">01</span><h3>Capture</h3><p>Your webcam or phone camera streams frames straight to the browser. No sensors or wearables.</p></li>
+      <li class="reveal"><span class="step-n mono">02</span><h3>Detect</h3><p>A pose model locates 33 body landmarks in every frame.</p></li>
+      <li class="reveal"><span class="step-n mono">03</span><h3>Measure</h3><p>Joint angles and bar path are compared with the ideal movement for each lift.</p></li>
+      <li class="reveal"><span class="step-n mono">04</span><h3>Coach</h3><p>You hear the fix mid-set and the rep counter updates when you return to the top.</p></li>
+    </ol>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="visuals" id="visuals">
+    <div class="section-header center-header">
+      <span class="section-tag mono">Gallery</span>
+      <h2 class="section-title">Built for<br /><em>real athletes</em></h2>
+    </div>
+    <div class="card-grid">
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo1.png" alt="Squat form analysis" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo2.png" alt="Deadlift posture feedback" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo3.png" alt="Overhead press alignment" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo4.png" alt="Rep counting view" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo5.png" alt="Joint angle overlay" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+      <div class="img-card reveal" data-tilt><div class="card-inner"><div class="card-img-wrap"><img src="./IMGs/photo6.png" alt="Session summary" onerror="this.parentElement.classList.add('img-placeholder')" /><div class="card-scan-line"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo" id="demo">
+    <div class="section-header center-header">
+      <span class="section-tag mono">Demo</span>
+      <h2 class="section-title">See it in<br /><em>action</em></h2>
+      <p class="section-desc">Watch the AI catch form errors as they happen. No hardware needed, just your phone or webcam.</p>
+    </div>
+    <div class="video-wrapper reveal" id="demo-video">
+      <div class="video-glow"></div>
+      <div class="video-container">
+        <div class="video-corner tl"></div><div class="video-corner tr"></div><div class="video-corner bl"></div><div class="video-corner br"></div>
+        <div class="video-status"><span class="dot"></span><span class="mono">Demo</span></div>
+        <video src="videos/video.mp4" controls playsinline></video>
+      </div>
+    </div>
+    <div class="feature-row">
+      <div class="feature reveal"><span class="feature-icon">◎</span><strong>Pose detection</strong><p>33 landmarks, tracked every frame.</p></div>
+      <div class="feature reveal"><span class="feature-icon">◖◗</span><strong>Audio feedback</strong><p>Spoken cues so you never look at the screen.</p></div>
+      <div class="feature reveal"><span class="feature-icon">↻</span><strong>Rep counter</strong><p>Counts only reps that reach full range.</p></div>
+      <div class="feature reveal"><span class="feature-icon">⚡</span><strong>Real-time</strong><p>Around 100 ms from movement to cue.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <span class="section-tag mono">Let's connect</span>
+      <h2 class="contact-title">Built by a human.<br /><em>Backed by data.</em></h2>
+      <p class="contact-desc">Open to opportunities in ML engineering, computer vision, and AI product roles.</p>
+      <!-- <div class="social-grid">
+        <a href="https://www.linkedin.com/in/prince-khunt-linked-in/" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
+        <a href="https://github.com/PrinceKhunt16" target="_blank" rel="noopener" class="social-btn">GitHub</a>
+        <a href="https://twitter.com/prince_khunt_" target="_blank" rel="noopener" class="social-btn">Twitter</a>
+        <a href="mailto:princekhunt04@gmail.com" class="social-btn">Email</a>
+      </div> -->
+    <div class="social-grid">
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/jyotiprakash-nayak-070355300/"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="LinkedIn"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </span>
+            <span class="social-label">LinkedIn</span>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/nayakjyotiprakash930-ux"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="GitHub"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+            </span>
+            <span class="social-label">GitHub</span>
+          </a>
+
+          <!-- Twitter / X
+          <a
+            href="https://twitter.com/prince_khunt_"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="Twitter"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </span>
+            <span class="social-label">Twitter</span>
+          </a> -->
+
+          <!-- Gmail -->
+        <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=nayakjyotiprakash786@gmail.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-btn"
+        aria-label="Email">
+        <span class="social-icon">
+          <!-- Keep your existing SVG here -->
+        </span>
+        <span class="social-label">Gmail</span>
+      </a>
+
+        </div>
+    </div>
+    <footer class="footer"><span>© 2026 AI Gym Coach</span><a href="#hero">Back to top ↑</a></footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
