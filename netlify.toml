@@ -1,0 +1,7 @@
+# The deployable web content in this repo is the static landing page in LandingPage/.
+# It is plain HTML/CSS/JS with no dependencies, so there is no build step.
+# (The Streamlit app in Main-App/ is a long-running Python server and is hosted
+# separately on Streamlit Community Cloud; the landing page links to it.)
+[build]
+  command = ""
+  publish = "LandingPage"
