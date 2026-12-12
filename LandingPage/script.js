@@ -1,5 +1,5 @@
 /* AI Gym Coach — interactions */
-const STREAMLIT_APP_URL = "https://ai-realtime-gym-coach.streamlit.app/";
+const STREAMLIT_APP_URL = "https://my-gym-trainer-ai.streamlit.app/";
 document.querySelectorAll("[data-app-launch]").forEach((link) => {
   link.href = STREAMLIT_APP_URL;
 });
