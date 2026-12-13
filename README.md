@@ -74,7 +74,7 @@ Open <http://localhost:8000>. Update `STREAMLIT_APP_URL` near the top of `Landin
 
 ### Landing page
 
-Deploy `LandingPage/` as a static site using a host that supports choosing a subdirectory as the publish/root directory. For example, configure the host's publish directory as `LandingPage`. The landing page does not depend on Streamlit and can be hosted separately.
+On Netlify, `netlify.toml` publishes `LandingPage/` directly with no build command. Its `index.html` is served at `/`, and existing `/LandingPage/` links redirect to the new location. The Streamlit workout app is deployed separately as described above.
 
 ## GitHub workflow
 
