@@ -1,0 +1,12 @@
+[build]
+  publish = "LandingPage"
+
+[[redirects]]
+  from = "/LandingPage"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/LandingPage/*"
+  to = "/:splat"
+  status = 301
